@@ -1,12 +1,12 @@
 import { computing } from '@draconides/unit';
 
-type FormatBytesOptions = {
+interface FormatBytesOptions {
     decimals?: number;
     formatter?: (value: number) => string;
     conversion?: 'binary' | 'decimal';
     style?: 'byte' | 'octet';
     unitFormat?: 'full' | 'minimal';
-};
+}
 
 const getUnit = (
     conversion: FormatBytesOptions['conversion'],

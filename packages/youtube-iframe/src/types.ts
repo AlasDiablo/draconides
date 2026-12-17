@@ -2,13 +2,13 @@ export type PlaybackQuality = 'default' | 'hd720' | 'hd1080' | 'highres' | 'larg
 
 export type PlayerStateValue = -1 | 0 | 1 | 2 | 3 | 5;
 
-export type PlayerState = {
+export interface PlayerState {
     ENDED: 0;
     PLAYING: 1;
     PAUSED: 2;
     BUFFERING: 3;
     CUED: 5;
-};
+}
 
 export type PlaybackRate = 0.5 | 0.25 | 1 | 1.5 | 2;
 
@@ -37,7 +37,7 @@ type placeHolderFunction = (...args: unknown[]) => void;
 type voidFunction = () => void;
 
 // https://developers.google.com/youtube/iframe_api_reference?hl=fr
-export type Player = {
+export interface Player {
     loadVideoById: loadVideoById;
     cueVideoByUrl: cueVideoByUrl;
     loadVideoByUrl: loadVideoByUrl;
@@ -77,14 +77,14 @@ export type Player = {
     removeEventListener: (event: string, listener: string) => void;
     getIframe: () => HTMLIFrameElement;
     destroy: () => void;
-};
+}
 
-export type Event = {
+export interface Event {
     target: Player;
-};
+}
 
 // https://developers.google.com/youtube/iframe_api_reference?hl=fr#Loading_a_Video_Player
-export type PlayerOptions = {
+export interface PlayerOptions {
     host: 'https://www.youtube-nocookie.com' | 'https://www.youtube.com';
     height: number | `${number}`;
     width: number | `${number}`;
@@ -119,9 +119,9 @@ export type PlayerOptions = {
         onError?: (event: Event & { data: 2 | 5 | 100 | 101 | 150 }) => void;
         onApiChange?: (event: Event & { data: unknown }) => void;
     };
-};
+}
 
-export type YT = {
+export interface YT {
     Player: new (elementId: string, options: PlayerOptions) => Player;
     PlayerState: PlayerState;
-};
+}

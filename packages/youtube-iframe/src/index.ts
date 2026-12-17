@@ -5,11 +5,11 @@ type WindowWithYT = typeof Window & {
     onYouTubeIframeAPIReady: () => void;
 };
 
-type State = {
+interface State {
     loading: boolean;
     loaded: boolean;
     callback: Array<(value: YT) => void>;
-};
+}
 
 const state: State = {
     loading: false,

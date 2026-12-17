@@ -1,5 +1,7 @@
 import { radian } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Radian', () => {
     test('should return 2PI when given 360', () => {
         expect(radian(360)).toStrictEqual(2 * Math.PI);

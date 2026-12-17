@@ -1,5 +1,7 @@
 import { set } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Set', () => {
     test('should return undefined and object must have the set element', () => {
         const obj = {};

@@ -1,5 +1,7 @@
 import { isObject } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('isObject', () => {
     test('should return false when a string is given', () => {
         expect(isObject('invalid value')).toBeFalsy();

@@ -1,5 +1,7 @@
 import { odd } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Odd', () => {
     test('should return true when given 9, 3, 1 or 11', () => {
         expect(odd(9)).toBeTruthy();

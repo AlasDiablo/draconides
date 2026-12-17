@@ -1,5 +1,7 @@
 import { even } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Even', () => {
     test('should return true when given 8, 2, 0 or 10', () => {
         expect(even(8)).toBeTruthy();
