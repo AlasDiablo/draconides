@@ -1,11 +1,10 @@
 {
-    "extends": "./tsconfig.base.json",
+    "extends": "./tsconfig.json",
     "compilerOptions": {
         "allowJs": true
     },
     "include": [
-        "packages/**/src",
-        "packages/**/__test__",
-        "packages/**/example"
+        "packages",
+        "eslint.config.mjs"
     ]
 }

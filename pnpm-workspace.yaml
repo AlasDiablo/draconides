@@ -1,0 +1,7 @@
+packages:
+    - packages/*
+minimumReleaseAgeExclude:
+    - '@cic-it-nancy/eslint-config-base@1.0.1'
+    - '@cic-it-nancy/eslint-config-typescript@1.0.1'
+    - '@cic-it-nancy/eslint-plugin@1.0.0'
+nodeLinker: hoisted

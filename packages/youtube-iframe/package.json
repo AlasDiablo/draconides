@@ -1,44 +1,52 @@
 {
   "name": "@draconides/youtube-iframe",
-  "private": false,
-  "version": "2.0.3",
+  "version": "2.1.0",
   "description": "YouTube API iFrame Wrapper",
-  "keywords": [
-    "YouTube",
-    "API iFrame",
-    "iFrame",
-    "Wrapper"
-  ],
-  "author": "AlasDiablo <25723276+AlasDiablo@users.noreply.github.com>",
+  "license": "LGPL-3.0-or-later",
+  "author": "AlasDiablo",
   "homepage": "https://github.com/AlasDiablo/draconides#readme",
-  "license": "CECILL-C",
-  "main": "./lib/cjs/index.js",
-  "module": "./lib/esm/index.js",
-  "types": "./lib/types/index.d.ts",
+  "repository": "https://github.com/AlasDiablo/draconides",
+  "bugs": "https://github.com/AlasDiablo/draconides/issues",
+  "contributors": [
+    {
+      "name": "Pierre 'AlasDiablo' M",
+      "url": "https://github.com/AlasDiablo"
+    }
+  ],
   "scripts": {
-    "build": "tsc -b ./tsconfig.cjs.json ./tsconfig.esm.json ./tsconfig.types.json",
-    "prepublishOnly": "npm run build",
+    "build": "pnpm run build:cjs && pnpm run build:esm && pnpm run build:types",
+    "build:cjs": "tsc -p ./tsconfig.cjs.json && tsc-alias -p ./tsconfig.cjs.json",
+    "build:esm": "tsc -p ./tsconfig.esm.json && tsc-alias -p ./tsconfig.esm.json",
+    "build:types": "tsc -p ./tsconfig.types.json && tsc-alias -p ./tsconfig.types.json",
+    "prepublishOnly": "pnpm build",
     "postpublish": "git clean -fd"
+  },
+  "type": "module",
+  "files": [
+    "*"
+  ],
+  "main": "./lib/esm/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "import": "./lib/esm/index.js",
+      "require": "./lib/cjs/index.js"
+    }
   },
   "directories": {
     "test": "__test__",
     "example": "example"
   },
-  "files": [
-    "*"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/AlasDiablo/draconides.git",
-    "directory": "packages/youtube-iframe"
-  },
-  "bugs": {
-    "url": "https://github.com/AlasDiablo/draconides/issues"
-  },
   "devDependencies": {
-    "typescript": "^5.0.4"
+    "tsc-alias": "~1.9.12",
+    "typescript": "~6.0.3"
   },
-  "publishConfig": {
-    "access": "public"
-  }
+  "keywords": [
+    "YouTube",
+    "API iFrame",
+    "iFrame",
+    "Wrapper",
+    "Draconides-Framework"
+  ]
 }
