@@ -1,5 +1,7 @@
 import { degrees } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Degrees', () => {
     test('should return 360 when given 2PI', () => {
         expect(degrees(2 * Math.PI)).toStrictEqual(360);

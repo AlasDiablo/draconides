@@ -1,48 +1,52 @@
 {
-    "name": "@draconides/format",
-    "private": false,
-    "version": "1.0.3",
-    "description": "Formatter function",
-    "keywords": [
-        "Format",
-        "Draconides"
-    ],
-    "author": "AlasDiablo <25723276+AlasDiablo@users.noreply.github.com>",
-    "homepage": "https://github.com/AlasDiablo/draconides#readme",
-    "license": "CECILL-C",
-    "main": "./lib/cjs/index.js",
-    "module": "./lib/esm/index.js",
-    "types": "./lib/types/index.d.ts",
-    "scripts": {
-        "test": "jest",
-        "build": "tsc -b ./tsconfig.cjs.json ./tsconfig.esm.json ./tsconfig.types.json",
-        "prepublishOnly": "npm run build",
-        "postpublish": "git clean -fd"
-    },
-    "directories": {
-        "test": "__test__"
-    },
-    "files": [
-        "*"
-    ],
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/AlasDiablo/draconides.git",
-        "directory": "packages/format"
-    },
-    "bugs": {
-        "url": "https://github.com/AlasDiablo/draconides/issues"
-    },
-    "dependencies": {
-        "@draconides/unit": "^1.0.2"
-    },
-    "devDependencies": {
-        "@types/jest": "^29.5.2",
-        "jest": "^29.5.0",
-        "ts-jest": "^29.1.0",
-        "typescript": "^5.0.4"
-    },
-    "publishConfig": {
-        "access": "public"
+  "name": "@draconides/format",
+  "version": "2.0.0",
+  "description": "Formatter function",
+  "license": "LGPL-3.0-or-later",
+  "author": "AlasDiablo",
+  "homepage": "https://github.com/AlasDiablo/draconides#readme",
+  "repository": "https://github.com/AlasDiablo/draconides",
+  "bugs": "https://github.com/AlasDiablo/draconides/issues",
+  "contributors": [
+    {
+      "name": "Pierre 'AlasDiablo' M",
+      "url": "https://github.com/AlasDiablo"
     }
+  ],
+  "scripts": {
+    "build": "pnpm run build:cjs && pnpm run build:esm && pnpm run build:types",
+    "build:cjs": "tsc -p ./tsconfig.cjs.json && tsc-alias -p ./tsconfig.cjs.json",
+    "build:esm": "tsc -p ./tsconfig.esm.json && tsc-alias -p ./tsconfig.esm.json",
+    "build:types": "tsc -p ./tsconfig.types.json && tsc-alias -p ./tsconfig.types.json",
+    "prepublishOnly": "pnpm build",
+    "postpublish": "git clean -fd"
+  },
+  "type": "module",
+  "files": [
+    "*"
+  ],
+  "main": "./lib/esm/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "import": "./lib/esm/index.js",
+      "require": "./lib/cjs/index.js"
+    }
+  },
+  "directories": {
+    "test": "__test__",
+    "example": "example"
+  },
+  "dependencies": {
+    "@draconides/bytes-format": "workspace:*"
+  },
+  "devDependencies": {
+    "tsc-alias": "~1.9.12",
+    "typescript": "~6.0.3"
+  },
+  "keywords": [
+    "Format",
+    "Draconides-Framework"
+  ]
 }

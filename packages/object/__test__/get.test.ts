@@ -1,5 +1,7 @@
 import { get } from '../src';
 
+import { describe, expect, test } from 'vitest';
+
 describe('Get', () => {
     test('should return default value', () => {
         expect(get<boolean>({}, 'invalidPath', true)).toBeTruthy();

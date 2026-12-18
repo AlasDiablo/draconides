@@ -1,0 +1,50 @@
+{
+  "name": "@draconides/case-utils",
+  "version": "2.0.0",
+  "description": "Utility function to convert case string",
+  "license": "LGPL-3.0-or-later",
+  "author": "AlasDiablo",
+  "homepage": "https://github.com/AlasDiablo/draconides#readme",
+  "repository": "https://github.com/AlasDiablo/draconides",
+  "bugs": "https://github.com/AlasDiablo/draconides/issues",
+  "contributors": [
+    {
+      "name": "Pierre 'AlasDiablo' M",
+      "url": "https://github.com/AlasDiablo"
+    }
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "build": "pnpm run build:cjs && pnpm run build:esm && pnpm run build:types",
+    "build:cjs": "tsc -p ./tsconfig.cjs.json && tsc-alias -p ./tsconfig.cjs.json",
+    "build:esm": "tsc -p ./tsconfig.esm.json && tsc-alias -p ./tsconfig.esm.json",
+    "build:types": "tsc -p ./tsconfig.types.json && tsc-alias -p ./tsconfig.types.json",
+    "prepublishOnly": "pnpm build",
+    "postpublish": "git clean -fd"
+  },
+  "type": "module",
+  "files": [
+    "*"
+  ],
+  "main": "./lib/esm/index.js",
+  "types": "./lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "import": "./lib/esm/index.js",
+      "require": "./lib/cjs/index.js"
+    }
+  },
+  "directories": {
+    "test": "__test__",
+    "example": "example"
+  },
+  "devDependencies": {
+    "tsc-alias": "~1.9.12",
+    "typescript": "~6.0.3"
+  },
+  "keywords": [
+    "Case",
+    "Draconides-Framework"
+  ]
+}
