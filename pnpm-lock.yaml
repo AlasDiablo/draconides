@@ -51,9 +51,9 @@ importers:
 
   packages/format:
     dependencies:
-      '@draconides/unit':
+      '@draconides/bytes-format':
         specifier: workspace:*
-        version: link:../unit
+        version: link:../bytes-format
     devDependencies:
       tsc-alias:
         specifier: ~1.9.12

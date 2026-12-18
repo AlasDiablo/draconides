@@ -39,7 +39,7 @@
     "example": "example"
   },
   "dependencies": {
-    "@draconides/unit": "workspace:*"
+    "@draconides/bytes-format": "workspace:*"
   },
   "devDependencies": {
     "tsc-alias": "~1.9.12",
